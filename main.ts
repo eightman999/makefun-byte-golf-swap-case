@@ -1,3 +1,7 @@
+// Read the input file as a byte buffer and walk it once, rewriting each byte in place.
+// Bytes from 97 to 122 (`a` to `z`) are lowered by 32.
+// Bytes from 65 to 90 (`A` to `Z`) are raised by 32.
+// Every other byte is left exactly as it was.
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 

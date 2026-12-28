@@ -9,12 +9,15 @@ const inputPath = join(inputDirectory, inputName);
 const inputBytes = readFileSync(inputPath);
 const outputBytes = Buffer.alloc(inputBytes.length);
 
-for (let index = 0; index < inputBytes.length; index += 1) {
-  const byte = inputBytes[index];
+function swapCaseByte(byte: number): number {
   const isLowercaseLetter = byte >= 97 && byte <= 122;
   const isUppercaseLetter = byte >= 65 && byte <= 90;
 
-  outputBytes[index] = isLowercaseLetter || isUppercaseLetter ? byte ^ 32 : byte;
+  return isLowercaseLetter || isUppercaseLetter ? byte ^ 32 : byte;
+}
+
+for (let index = 0; index < inputBytes.length; index += 1) {
+  outputBytes[index] = swapCaseByte(inputBytes[index]);
 }
 
 const outputName = inputName.replace(/\.in$/, ".out");
